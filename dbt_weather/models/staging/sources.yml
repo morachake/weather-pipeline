@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: weather_db
+    description: "Glue database holding the raw S3 weather data landed by the extract Lambda."
+    schema: weather_db
+    tables:
+      - name: weather_raw
+        description: "Hive-partitioned newline-delimited JSON files written hourly by the Lambda. Partitioned by year/month/day."
+        loaded_at_field: "from_iso8601_timestamp(ingested_at)"
+        columns:
+          - name: city_name
+            tests:
+              - not_null
+          - name: temperature_c
+            tests:
+              - not_null
+          - name: ingested_at
+            tests:
+              - not_null

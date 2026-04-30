@@ -1,0 +1,10 @@
+[
+    {"name": "Nairobi", "lat": -1.2921, "lon": 36.8219},
+    {"name": "Mombasa", "lat": -4.0435, "lon": 39.6682},
+    {"name": "Lagos", "lat": 6.5244, "lon": 3.3792},
+    {"name": "London", "lat": 51.5074, "lon": -0.1278},
+    {"name": "New York", "lat": 40.7128, "lon": -74.0060},
+    {"name": "Tokyo", "lat": 35.6762, "lon": 139.6503},
+    {"name": "Sydney", "lat": -33.8688, "lon": 151.2093},
+    {"name": "Dubai", "lat": 25.2048, "lon": 55.2708}
+]

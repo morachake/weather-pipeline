@@ -1,0 +1,36 @@
+# Secrets
+.env
+*.pem
+aws_credentials
+.aws/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# dbt
+dbt_weather/target/
+dbt_weather/dbt_packages/
+dbt_weather/logs/
+logs/
+
+# Lambda build artifacts
+lambda/dist/
+lambda/build/
+
+# Rendered infra templates (contain real bucket / account ids).
+# Templates with placeholders are committed; rendered .local.* outputs are not.
+infra/*.local.*
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Docker
+docker-compose.override.yml

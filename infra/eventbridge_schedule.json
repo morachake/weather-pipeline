@@ -1,0 +1,13 @@
+{
+  "_comment": "Reference EventBridge rule + target. Apply with the AWS CLI commands in README step 4.",
+  "Rule": {
+    "Name": "weather-extract-hourly",
+    "ScheduleExpression": "rate(1 hour)",
+    "State": "ENABLED",
+    "Description": "Trigger weather-extract Lambda every hour"
+  },
+  "Target": {
+    "Id": "weather-extract-target",
+    "Arn": "arn:aws:lambda:REGION:ACCOUNT_ID:function:weather-extract"
+  }
+}

@@ -1,0 +1,27 @@
+# Local stack for dashboarding only.
+# Extraction runs on AWS Lambda + EventBridge; transformations run via dbt-athena
+# (locally or from GitHub Actions). Metabase is the only thing we need on the host.
+#
+# Usage:
+#   docker compose up -d
+# Then open http://localhost:3000 and connect to Athena.
+
+services:
+  metabase:
+    image: metabase/metabase:latest
+    container_name: weather-metabase
+    ports:
+      - "3000:3000"
+    environment:
+      MB_DB_TYPE: h2
+      # AWS credentials / region for the Athena driver. Pull from your shell
+      # environment so we never bake secrets into the image.
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+    volumes:
+      - metabase-data:/metabase-data
+    restart: unless-stopped
+
+volumes:
+  metabase-data:

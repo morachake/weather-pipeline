@@ -1,0 +1,29 @@
+name: 'dbt_weather'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_weather'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Athena/Glue: every dbt model materializes as a Parquet table written to
+# s3_data_dir, with the schema registered in the Glue Data Catalog.
+models:
+  dbt_weather:
+    +materialized: table
+    +format: parquet
+    staging:
+      +schema: staging
+    intermediate:
+      +schema: intermediate
+    marts:
+      +schema: marts

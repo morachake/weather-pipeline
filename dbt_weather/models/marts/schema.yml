@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: mart_weather_daily
+    description: "Daily weather metrics per city, ready for dashboards."
+    columns:
+      - name: city_name
+        tests:
+          - not_null
+      - name: observation_date
+        tests:
+          - not_null
+      - name: avg_temp_c
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - city_name
+            - observation_date
+
+  - name: mart_city_rankings
+    description: "Daily city rankings by temperature, humidity, and wind speed."
+    columns:
+      - name: city_name
+        tests:
+          - not_null
+      - name: observation_date
+        tests:
+          - not_null
+      - name: temp_rank_hottest
+        tests:
+          - not_null

@@ -1,0 +1,41 @@
+name: dbt CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dbt-test:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt_weather
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      DBT_S3_STAGING_DIR: ${{ vars.DBT_S3_STAGING_DIR }}
+      DBT_S3_DATA_DIR: ${{ vars.DBT_S3_DATA_DIR }}
+      DBT_SCHEMA_CI: weather_db_ci
+      ATHENA_WORKGROUP: ${{ vars.ATHENA_WORKGROUP }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt-athena
+        run: pip install dbt-athena-community==1.9.5
+
+      - name: dbt deps
+        working-directory: dbt_weather
+        run: dbt deps
+
+      - name: dbt compile (CI target)
+        working-directory: dbt_weather
+        run: dbt compile --target ci
+
+      - name: dbt test (CI target)
+        working-directory: dbt_weather
+        run: dbt test --target ci

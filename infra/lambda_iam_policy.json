@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WriteRawWeatherToS3",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": "arn:aws:s3:::weather-pipeline-yourname/raw/*"
+    },
+    {
+      "Sid": "ListBucketForKeyChecks",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::weather-pipeline-yourname"
+    },
+    {
+      "Sid": "ManageRawWeatherPartitions",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetTable",
+        "glue:GetPartition",
+        "glue:CreatePartition",
+        "glue:BatchCreatePartition"
+      ],
+      "Resource": [
+        "arn:aws:glue:REGION:ACCOUNT_ID:catalog",
+        "arn:aws:glue:REGION:ACCOUNT_ID:database/weather_db",
+        "arn:aws:glue:REGION:ACCOUNT_ID:table/weather_db/weather_raw"
+      ]
+    },
+    {
+      "Sid": "Logging",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:*:*:*"
+    }
+  ]
+}

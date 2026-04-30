@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_weather_raw
+    description: "Cleaned, parsed weather observations with one row per city per ingestion timestamp."
+    columns:
+      - name: city_name
+        description: "City the observation was recorded for."
+        tests:
+          - not_null
+      - name: temperature_c
+        description: "Air temperature in degrees Celsius."
+        tests:
+          - not_null
+      - name: humidity_pct
+        description: "Relative humidity, percent (0-100)."
+        tests:
+          - not_null
+      - name: pressure_hpa
+        description: "Atmospheric pressure in hectopascals."
+      - name: wind_speed_ms
+        description: "Wind speed in meters per second."
+      - name: weather_condition
+        description: "Top-level weather category (e.g. Rain, Clouds, Clear)."
+      - name: ingested_at
+        description: "UTC timestamp the record was ingested."
+        tests:
+          - not_null
+      - name: observation_date
+        description: "Calendar date the observation was ingested (UTC)."

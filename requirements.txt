@@ -1,0 +1,12 @@
+# Local dev requirements (dbt + AWS tooling).
+# Lambda dependencies are bundled separately via lambda/requirements.txt.
+#
+# Pinned to the dbt 1.9 line because:
+#   - 1.9 is the latest stable that ships a Python 3.13 wheel.
+#   - dbt-athena-community is published against the dbt-core minor, so we keep
+#     them on the same minor to avoid resolver mismatches.
+
+dbt-core>=1.9.0,<1.10.0
+dbt-athena-community==1.9.5
+boto3>=1.35.0,<2.0.0
+python-dotenv==1.0.1
