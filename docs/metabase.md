@@ -89,9 +89,9 @@ When you visit http://localhost:3000 for the first time you will see a setup wiz
 | Display name | `Weather Pipeline` (or anything) |
 | Region | `us-east-1` (or your region) |
 | Workgroup | `primary` |
-| S3 staging directory | `s3://weather-pipeline-yourname/athena-results/` |
-| Access key | your `AWS_ACCESS_KEY_ID` |
-| Secret key | your `AWS_SECRET_ACCESS_KEY` |
+| S3 staging directory | `s3://${S3_BUCKET}/athena-results/` (value from your `.env`) |
+| Access key | value of `$AWS_ACCESS_KEY_ID` from your `.env` |
+| Secret key | value of `$AWS_SECRET_ACCESS_KEY` from your `.env` |
 
 Click **Save** and then **Explore your data**. Metabase will sync the Glue catalog and show all tables in `weather_db`.
 

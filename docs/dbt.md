@@ -103,8 +103,8 @@ dbt_weather:
 
 | Variable | Example value | Description |
 |----------|--------------|-------------|
-| `AWS_ACCESS_KEY_ID` | `AKIA...` | AWS credentials for the dbt principal |
-| `AWS_SECRET_ACCESS_KEY` | `...` | AWS credentials for the dbt principal |
+| `AWS_ACCESS_KEY_ID` | set in `.env` | AWS credentials for the dbt principal |
+| `AWS_SECRET_ACCESS_KEY` | set in `.env` | AWS credentials for the dbt principal |
 | `AWS_REGION` | `us-east-1` | AWS region |
 | `DBT_S3_STAGING_DIR` | `s3://weather-pipeline-yourname/dbt-staging/` | Athena writes temp results here |
 | `DBT_S3_DATA_DIR` | `s3://weather-pipeline-yourname/dbt-data/` | dbt writes Parquet output here |

@@ -252,7 +252,9 @@ The dbt permissions policy (`infra/dbt_iam_policy.json`) grants broader access:
 The committed JSON files use the placeholder `weather-pipeline-yourname`. Render them with real values before attaching to IAM:
 
 ```bash
-AWS_ACCOUNT_ID=123456789012 ./infra/render.sh
+# Make sure AWS_ACCOUNT_ID is set in your .env, then:
+set -a && source .env && set +a
+./infra/render.sh
 # produces infra/*.local.json  (gitignored)
 ```
 

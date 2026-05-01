@@ -10,10 +10,9 @@ source of truth for "what this pipeline is"; this file is the source of truth
 for "how it was actually wired up".
 
 > **Conventions used below**
-> - Bucket name in this run: `weather-pipeline-jacob-001`
-> - AWS account id: `812474412506`
-> - Region: `us-east-1`
-> - Anywhere you see `${VAR}` it's read from `.env` after `set -a; source .env; set +a`.
+> - All values like `${S3_BUCKET}`, `${AWS_ACCOUNT_ID}`, `${OPENWEATHER_API_KEY}` are read from your `.env` file after `set -a; source .env; set +a`.
+> - Region: `us-east-1` — replace with your own region if different.
+> - Never commit real bucket names, account IDs, or API keys. Use `.env` (gitignored) or your shell environment.
 
 ---
 
@@ -292,14 +291,14 @@ CREATE EXTERNAL TABLE IF NOT EXISTS weather_db.weather_raw (
 PARTITIONED BY (year INT, month INT, day INT)
 ROW FORMAT SERDE 'org.openx.data.jsonserde.JsonSerDe'
 WITH SERDEPROPERTIES ('ignore.malformed.json' = 'true')
-LOCATION 's3://weather-pipeline-jacob-001/raw/weather/'
+LOCATION 's3://${S3_BUCKET}/raw/weather/'
 TBLPROPERTIES (
     'classification' = 'json',
     'projection.enabled' = 'true',
     'projection.year.type' = 'integer',  'projection.year.range' = '2026,2035',
     'projection.month.type' = 'integer', 'projection.month.range' = '1,12', 'projection.month.digits' = '2',
     'projection.day.type' = 'integer',   'projection.day.range' = '1,31',   'projection.day.digits' = '2',
-    'storage.location.template' = 's3://weather-pipeline-jacob-001/raw/weather/year=${year}/month=${month}/day=${day}/'
+    'storage.location.template' = 's3://${S3_BUCKET}/raw/weather/year=${year}/month=${month}/day=${day}/'
 )
 SQL
 ```
@@ -361,7 +360,7 @@ In the setup wizard pick **Athena** as the database. Connection settings:
 |-----------------------|--------------------------------------------------------|
 | Region                | `us-east-1`                                            |
 | Workgroup             | `primary`                                              |
-| S3 staging directory  | `s3://weather-pipeline-jacob-001/athena-results/`      |
+| S3 staging directory  | `s3://${S3_BUCKET}/athena-results/`                    |
 | Access key / Secret   | from `.env` (or attach an IAM role on the host)        |
 
 Build dashboards on top of `mart_weather_daily` and `mart_city_rankings`.
