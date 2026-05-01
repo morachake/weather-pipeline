@@ -63,11 +63,13 @@ All configuration is injected via Lambda environment variables — no hardcoded 
 Set these when creating or updating the function:
 
 ```bash
+set -a && source .env && set +a
+
 aws lambda update-function-configuration \
   --function-name weather-extract \
   --environment "Variables={
-    OPENWEATHER_API_KEY=your-key,
-    S3_BUCKET=weather-pipeline-yourname,
+    OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY},
+    S3_BUCKET=${S3_BUCKET},
     GLUE_DATABASE=weather_db,
     GLUE_TABLE=weather_raw,
     REGISTER_PARTITIONS=true
@@ -225,7 +227,8 @@ logs:PutLogEvents
 The policy template is [`infra/lambda_iam_policy.json`](../infra/lambda_iam_policy.json). Render it with your real account and bucket before attaching:
 
 ```bash
-AWS_ACCOUNT_ID=123456789012 ./infra/render.sh
+set -a && source .env && set +a
+./infra/render.sh
 aws iam put-role-policy \
   --role-name weather-extract-role \
   --policy-name weather-extract-permissions \

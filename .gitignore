@@ -1,5 +1,4 @@
 # Secrets
-.env
 *.pem
 aws_credentials
 .aws/
@@ -29,8 +28,9 @@ infra/*.local.*
 # OS / IDE
 .DS_Store
 .idea/
-.vscode/
 *.swp
 
 # Docker
 docker-compose.override.yml
+config.bat
+node_modules
